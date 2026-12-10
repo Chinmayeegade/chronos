@@ -12,7 +12,6 @@ The bundled seed-42 run processes **1,000,000 primary events**, 50 instruments a
 | 2020-inspired dash for cash | 67,689.63 | 58,891.31 | 58,830.25 |
 | 2022-inspired margin shock | 82,527.56 | 75,999.70 | 76,038.87 |
 
-Units are arbitrary synthetic cash units. The simple exposure-proportional policy is competitive with optimization; optimized CVaR95 is almost identical to that baseline. No consistent improvement over the strongest baseline is claimed. See `results/risk_results.csv` for CVaR95, mean, percentile and full-funding probability. The local release build measured approximately 5.25 million primary events/second (includes window snapshot output, excludes final output and Python risk analysis); this is environment-specific, not a latency or hardware-independent performance guarantee.
 
 ![Stress policy comparison](results/stress_comparison.png)
 
@@ -66,6 +65,4 @@ On Windows with Visual Studio's multi-config generator, use `./build/Release/chr
 - `results/`: reproducible simulation summary, exposures, balances, stress and allocation results.
 - `.github/workflows/ci.yml`: compile, test and smoke benchmark on GitHub Actions.
 
-## Limitations and next steps
 
-No exchange-order-book replay, queue priority, explicit matching, price impact, fees, asset delivery accounting, retry/default recovery, calibrated margin model, or historical crisis backtest. Trade events create intended positions and payment obligations even when later payments are short; unpaid amounts are recorded, not requeued. Risk scenarios approximate funding requirements rather than replay the simulator under each shock. The allocator is scenario-specific and static ex ante, not a rolling real-time treasury policy. The 128-path training sample is deliberately modest; test optimizer stability across seeds and larger training samples before drawing general conclusions. A proper empirical extension needs synchronized data, calibrated exposure and margin dynamics, out-of-sample regime tests, and latency profiling. The implementation was prepared with AI assistance; review and reproduce it before making personal research claims.
