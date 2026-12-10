@@ -1,0 +1,14 @@
+{
+  "events": 1000000,
+  "seed": 42,
+  "instruments": 50,
+  "institutions": 100,
+  "trades": 699265,
+  "settlements": 699265,
+  "partially_unpaid_settlements": 11321,
+  "margin_calls": 160184,
+  "unmet_cash_obligations": 2670532.23774,
+  "cash_plus_margin": 10000000,
+  "elapsed_seconds": 0.190487267,
+  "events_per_second": 5249694.72107
+}
